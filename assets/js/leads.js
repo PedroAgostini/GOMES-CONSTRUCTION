@@ -30,6 +30,8 @@
     if (email.status === "rejected") console.warn("[GomesLeads] Web3Forms refused the lead:", email.reason && email.reason.message);
     if (hook.status === "rejected") console.warn("[GomesLeads] Lead webhook refused the lead:", hook.reason && hook.reason.message);
     if (email.status === "rejected" && hook.status === "rejected") throw email.reason;
+    // Meta Pixel conversion: only for a lead that was actually delivered
+    if (typeof window.fbq === "function") window.fbq("track", "Lead");
     return { email: email.status === "fulfilled", webhook: hook.status === "fulfilled" };
   }
 

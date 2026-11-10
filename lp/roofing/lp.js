@@ -114,7 +114,8 @@
       if (window.GomesAntispam) GomesAntispam.sent();
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: "lead_submit", form_id: GomesLeads.FORM_ID, service: data.service });
-      location.href = thankYouUrl();
+      // a short pause lets the Meta Lead and the GTM tags leave before the page changes
+      setTimeout(() => { location.href = thankYouUrl(); }, 400);
     } catch (err) {
       fail.hidden = false;
       submit.disabled = false;
