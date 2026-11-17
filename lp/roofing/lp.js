@@ -144,17 +144,17 @@
   });
 })();
 
-/* Hero carousel of finished roofs: swipe or arrows, dots, autoplay every 5s that pauses on hover, focus, the pause
-   button, a hidden tab or reduced motion */
+/* Hero background slideshow of finished roofs: crossfades every 5s; arrows, dots and a pause button.
+   Autoplay stops for reduced motion, the pause button, focus on the controls or a hidden tab. */
 (() => {
   const root = document.querySelector("[data-shots]");
   if (!root) return;
-  const track = root.querySelector("[data-shots-track]");
-  const slides = [...track.children];
+  const slides = [...root.querySelector("[data-shots-track]").children];
+  const bar = root.querySelector(".shots__bar");
   const dotsBox = root.querySelector("[data-shots-dots]");
   const pauseBtn = root.querySelector("[data-shots-pause]");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let index = 0, timer = 0, paused = false, hovered = false;
+  let index = 0, timer = 0, paused = false;
 
   const dots = slides.map((_, i) => {
     const b = document.createElement("button");
@@ -166,29 +166,23 @@
     return b;
   });
 
-  const mark = (i) => {
-    index = i;
-    dots.forEach((d, n) => d.setAttribute("aria-current", String(n === i)));
-  };
-
   function go(i) {
-    const n = (i + slides.length) % slides.length;
-    track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft, behavior: still.matches ? "auto" : "smooth" });
-    mark(n);
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      s.classList.toggle("is-on", n === index);
+      s.setAttribute("aria-hidden", String(n !== index));
+    });
+    dots.forEach((d, n) => d.setAttribute("aria-current", String(n === index)));
+    // warm the next photo so the fade never lands on a blank slide
+    const next = slides[(index + 1) % slides.length].querySelector("img");
+    if (next.loading === "lazy") next.loading = "eager";
     restart();
   }
 
-  // keep the dots right when the visitor swipes
-  let raf = 0;
-  track.addEventListener("scroll", () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => mark(Math.round(track.scrollLeft / track.clientWidth)));
-  }, { passive: true });
-
-  const running = () => !paused && !hovered && !still.matches && !document.hidden && !root.contains(document.activeElement);
+  const running = () => !paused && !still.matches && !document.hidden && !bar.contains(document.activeElement);
   function restart() {
-    clearInterval(timer);
-    if (running()) timer = setInterval(() => go(index + 1), 5000);
+    clearTimeout(timer);
+    if (running()) timer = setTimeout(() => go(index + 1), 5000);
   }
 
   root.querySelector("[data-shots-prev]").addEventListener("click", () => go(index - 1));
@@ -199,16 +193,10 @@
     pauseBtn.setAttribute("aria-label", paused ? "Play the photos" : "Pause the photos");
     restart();
   });
-  root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovered = true; restart(); } });
-  root.addEventListener("pointerleave", () => { hovered = false; restart(); });
-  root.addEventListener("focusin", restart);
-  root.addEventListener("focusout", () => setTimeout(restart));
+  bar.addEventListener("focusin", restart);
+  bar.addEventListener("focusout", () => setTimeout(restart));
   document.addEventListener("visibilitychange", restart);
   still.addEventListener("change", restart);
 
-  // the other photos wait for the page to finish, then load so autoplay never shows a blank slide
-  window.addEventListener("load", () => slides.forEach((s) => { s.querySelector("img").loading = "eager"; }));
-
-  mark(0);
-  restart();
+  go(0);
 })();
