@@ -27,10 +27,13 @@
     return ok;
   };
 
+  // the service is picked with buttons that fill a hidden input, so focus goes to the first visible control
+  const firstControl = (el) => el.querySelector("input:not([type=hidden]), select, .choice");
+
   const validStep = (i) => {
     const inputs = [...steps[i].querySelectorAll("input, select")];
     const bad = inputs.filter((el) => !check(el));
-    if (bad.length) bad[0].focus();
+    if (bad.length) (bad[0].type === "hidden" ? firstControl(bad[0].closest(".field")) : bad[0]).focus();
     return bad.length === 0;
   };
 
@@ -44,12 +47,22 @@
     step.classList.toggle("is-back", dir < 0);
     segs.forEach((s, n) => s.classList.toggle("is-on", n <= current));
     status.textContent = `Step ${current + 1} of ${steps.length}`;
-    step.querySelector("input, select").focus({ preventScroll: true });
+    firstControl(step).focus({ preventScroll: true });
   };
 
   form.addEventListener("click", (e) => {
     if (e.target.closest("[data-next]") && validStep(current)) show(current + 1, 1);
     if (e.target.closest("[data-back]")) show(current - 1, -1);
+
+    // step 2: one tap picks the service and moves straight to the contact step
+    const choice = e.target.closest("[data-service]");
+    if (choice) {
+      form.service.value = choice.dataset.service;
+      form.querySelectorAll("[data-service]").forEach((b) => b.setAttribute("aria-pressed", String(b === choice)));
+      check(form.service);
+      const at = current;
+      setTimeout(() => { if (current === at) show(current + 1, 1); }, 220);
+    }
   });
 
   // Enter on steps 1 and 2 advances instead of submitting the whole form
@@ -126,7 +139,76 @@
   // every "estimate" CTA lands on the form and puts the cursor in the active step
   document.querySelectorAll("[data-to-form]").forEach((a) => {
     a.addEventListener("click", () => {
-      setTimeout(() => steps[current].querySelector("input, select").focus({ preventScroll: true }), 450);
+      setTimeout(() => firstControl(steps[current]).focus({ preventScroll: true }), 450);
     });
   });
+})();
+
+/* Hero carousel of finished roofs: swipe or arrows, dots, autoplay every 5s that pauses on hover, focus, the pause
+   button, a hidden tab or reduced motion */
+(() => {
+  const root = document.querySelector("[data-shots]");
+  if (!root) return;
+  const track = root.querySelector("[data-shots-track]");
+  const slides = [...track.children];
+  const dotsBox = root.querySelector("[data-shots-dots]");
+  const pauseBtn = root.querySelector("[data-shots-pause]");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0, timer = 0, paused = false, hovered = false;
+
+  const dots = slides.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "shots__dot";
+    b.setAttribute("aria-label", `Photo ${i + 1} of ${slides.length}`);
+    b.addEventListener("click", () => go(i));
+    dotsBox.append(b);
+    return b;
+  });
+
+  const mark = (i) => {
+    index = i;
+    dots.forEach((d, n) => d.setAttribute("aria-current", String(n === i)));
+  };
+
+  function go(i) {
+    const n = (i + slides.length) % slides.length;
+    track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft, behavior: still.matches ? "auto" : "smooth" });
+    mark(n);
+    restart();
+  }
+
+  // keep the dots right when the visitor swipes
+  let raf = 0;
+  track.addEventListener("scroll", () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => mark(Math.round(track.scrollLeft / track.clientWidth)));
+  }, { passive: true });
+
+  const running = () => !paused && !hovered && !still.matches && !document.hidden && !root.contains(document.activeElement);
+  function restart() {
+    clearInterval(timer);
+    if (running()) timer = setInterval(() => go(index + 1), 5000);
+  }
+
+  root.querySelector("[data-shots-prev]").addEventListener("click", () => go(index - 1));
+  root.querySelector("[data-shots-next]").addEventListener("click", () => go(index + 1));
+  pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.setAttribute("aria-label", paused ? "Play the photos" : "Pause the photos");
+    restart();
+  });
+  root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hovered = true; restart(); } });
+  root.addEventListener("pointerleave", () => { hovered = false; restart(); });
+  root.addEventListener("focusin", restart);
+  root.addEventListener("focusout", () => setTimeout(restart));
+  document.addEventListener("visibilitychange", restart);
+  still.addEventListener("change", restart);
+
+  // the other photos wait for the page to finish, then load so autoplay never shows a blank slide
+  window.addEventListener("load", () => slides.forEach((s) => { s.querySelector("img").loading = "eager"; }));
+
+  mark(0);
+  restart();
 })();

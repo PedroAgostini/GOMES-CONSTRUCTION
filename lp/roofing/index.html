@@ -35,8 +35,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Jost:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="../../assets/img/lp/hero-truck.webp" fetchpriority="high">
-  <link rel="stylesheet" href="lp.css?v=20261014">
+  <link rel="preload" as="image" href="../../assets/img/lp/slide-gray-craftsman.webp" fetchpriority="high">
+  <link rel="stylesheet" href="lp.css?v=20261117">
   <!-- Google Tag Manager: paste the GTM snippet here -->
 </head>
 <body>
@@ -89,30 +89,49 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__in">
-        <h1 class="hero__title" id="hero-title">Roofing Replacement and Repairs</h1>
-        <p class="hero__lede">Residential and Commercial Roofing Solutions.</p>
-        <hr class="hero__rule">
-        <ul class="hero__checks">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Professional Execution</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Timely Turnaround</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>100% Satisfaction Guaranteed</li>
-        </ul>
-        <a class="btn btn--lg" href="#estimate" data-to-form>
-          Get a Free Roofing Estimate
-          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
+        <div class="shots" data-shots aria-roledescription="carousel" aria-label="Roofs we have completed">
+          <ul class="shots__track" data-shots-track>
+            <li class="shots__slide" aria-roledescription="slide" aria-label="1 of 7"><img src="../../assets/img/lp/slide-gray-craftsman.webp" alt="Aerial view of a large Massachusetts home with a new gray architectural shingle roof" width="1200" height="900" fetchpriority="high" decoding="async"></li>
+            <li class="shots__slide" aria-roledescription="slide" aria-label="2 of 7"><img src="../../assets/img/lp/slide-gray-colonial.webp" alt="White colonial home with a finished gray shingle roof, seen from above" width="1200" height="900" loading="lazy" decoding="async"></li>
+            <li class="shots__slide" aria-roledescription="slide" aria-label="3 of 7"><img src="../../assets/img/lp/slide-black-cape.webp" alt="Cape-style home with a new black shingle roof and white siding" width="1200" height="900" loading="lazy" decoding="async"></li>
+            <li class="shots__slide" aria-roledescription="slide" aria-label="4 of 7"><img src="../../assets/img/lp/slide-ranch-drone.webp" alt="Ranch home with a new roof and the Gomes's Construction truck in the driveway" width="1200" height="900" loading="lazy" decoding="async"></li>
+            <li class="shots__slide" aria-roledescription="slide" aria-label="5 of 7"><img src="../../assets/img/lp/slide-charcoal-townhome.webp" alt="Townhome with a finished charcoal shingle roof, seen from a drone" width="1200" height="900" loading="lazy" decoding="async"></li>
+            <li class="shots__slide" aria-roledescription="slide" aria-label="6 of 7"><img src="../../assets/img/lp/slide-brown-home.webp" alt="White home with a new brown shingle roof, seen from above" width="1200" height="900" loading="lazy" decoding="async"></li>
+            <li class="shots__slide" aria-roledescription="slide" aria-label="7 of 7"><img src="../../assets/img/lp/slide-flat-commercial.webp" alt="Finished flat roof with skylights next to a new gray shingle roof" width="1200" height="900" loading="lazy" decoding="async"></li>
+          </ul>
+          <div class="shots__bar">
+            <button class="shots__btn" type="button" data-shots-prev aria-label="Previous photo"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+            <div class="shots__dots" data-shots-dots></div>
+            <button class="shots__btn" type="button" data-shots-next aria-label="Next photo"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="shots__btn shots__pause" type="button" data-shots-pause aria-label="Pause the photos" aria-pressed="false"><span class="shots__pause-ico" aria-hidden="true"></span></button>
+          </div>
+        </div>
+
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title"><span class="line">Need a Roof Replacement or Repair?</span> <span class="line accent">Get a Free Estimate.</span></h1>
+          <p class="hero__lede">Protect your home with trusted, professional roofing solutions.</p>
+          <ul class="hero__checks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Quality Workmanship</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Fast &amp; Reliable Service</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>100% Satisfaction Guaranteed</li>
+          </ul>
+          <a class="btn btn--lg" href="#estimate" data-to-form>
+            Get My Free Roofing Estimate
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
     <section class="estimate" id="estimate" aria-labelledby="form-title">
       <div class="card">
         <div class="card__head">
-          <h2 class="card__title" id="form-title"><span class="line">Looking to Install,</span> <span class="line">Replace, or Repair a Roof?</span></h2>
-          <p class="card__lede">Share a few details below and we’ll reach out with expert guidance and a custom estimate.</p>
+          <h2 class="card__title" id="form-title"><span class="line">Get Your Free Roofing</span> <span class="line">Estimate Today!</span></h2>
+          <p class="card__lede">Tell us what your roof needs and get a personalized estimate from our experienced team. No obligation.</p>
         </div>
 
         <form class="form" id="form01" data-antispam action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <input type="hidden" name="access_key" value="9f92687e-c3ed-48d0-b1a1-013ad37142c4">
+          <input type="hidden" name="access_key" value="8940ddbd-6fb2-4676-b122-ce2953f8557e">
           <input type="hidden" name="subject" value="New roofing estimate request (LP /lp/roofing)">
           <input type="hidden" name="from_name" value="Gomes's Construction LP">
           <input type="hidden" name="lead_source" value="LP Roofing">
@@ -127,8 +146,8 @@
           <fieldset class="step is-active" data-step="1">
             <legend class="sr">Step 1 of 3: project location</legend>
             <div class="field">
-              <label class="field__label" for="zip">Where Is Your Project Located?</label>
-              <input class="field__input" id="zip" name="zip_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" required pattern="\d{5}" aria-describedby="zip-err">
+              <label class="field__label" for="zip">Where Is Your Roofing Project Located?</label>
+              <input class="field__input field__input--zip" id="zip" name="zip_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Enter Your ZIP Code" required pattern="\d{5}" aria-describedby="zip-err">
               <p class="field__err" id="zip-err">Enter a 5-digit ZIP code.</p>
             </div>
             <div class="step__nav">
@@ -138,17 +157,16 @@
 
           <fieldset class="step" data-step="2" hidden>
             <legend class="sr">Step 2 of 3: service</legend>
-            <div class="field">
-              <label class="field__label" for="service">What Roofing Service Do You Need?</label>
-              <div class="select">
-                <select class="field__input" id="service" name="service" required aria-describedby="service-err">
-                  <option value="" selected disabled>Select service</option>
-                  <option>Roof Replacement</option>
-                  <option>Roof Installation</option>
-                  <option>Roof Repair</option>
-                  <option>Commercial Roofing</option>
-                  <option>Not Sure / Need an Inspection</option>
-                </select>
+            <div class="field" role="group" aria-labelledby="service-label" aria-describedby="service-hint service-err">
+              <p class="field__label" id="service-label">What Roofing Service Do You Need?</p>
+              <p class="field__hint" id="service-hint">Select Your Roofing Service</p>
+              <input type="hidden" name="service" value="">
+              <div class="choices">
+                <button class="choice" type="button" data-service="Roof Replacement" aria-pressed="false">Roof Replacement<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="choice" type="button" data-service="Roof Repair" aria-pressed="false">Roof Repair<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="choice" type="button" data-service="Roof Installation" aria-pressed="false">Roof Installation<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="choice" type="button" data-service="Commercial Roofing" aria-pressed="false">Commercial Roofing<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="choice choice--wide" type="button" data-service="Not Sure / Need an Inspection" aria-pressed="false">Not Sure / Need an Inspection<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
               </div>
               <p class="field__err" id="service-err">Choose the service you need.</p>
             </div>
@@ -162,18 +180,18 @@
             <legend class="sr">Step 3 of 3: contact details</legend>
             <div class="grid2">
               <div class="field">
-                <label class="field__label" for="first">First name</label>
-                <input class="field__input" id="first" name="first_name" type="text" autocomplete="given-name" placeholder="First name" required aria-describedby="first-err">
+                <label class="field__label" for="first">First Name</label>
+                <input class="field__input" id="first" name="first_name" type="text" autocomplete="given-name" placeholder="First Name" required aria-describedby="first-err">
                 <p class="field__err" id="first-err">Enter your first name.</p>
               </div>
               <div class="field">
-                <label class="field__label" for="last">Last name</label>
-                <input class="field__input" id="last" name="last_name" type="text" autocomplete="family-name" placeholder="Last name" required aria-describedby="last-err">
+                <label class="field__label" for="last">Last Name</label>
+                <input class="field__input" id="last" name="last_name" type="text" autocomplete="family-name" placeholder="Last Name" required aria-describedby="last-err">
                 <p class="field__err" id="last-err">Enter your last name.</p>
               </div>
             </div>
             <div class="field">
-              <label class="field__label" for="phone">Phone number</label>
+              <label class="field__label" for="phone">Phone Number</label>
               <input class="field__input tel" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(774) 555-0123" required aria-describedby="phone-err">
               <p class="field__err" id="phone-err">Enter a 10-digit phone number.</p>
             </div>
@@ -183,7 +201,7 @@
               <p class="field__err" id="email-err">Enter a valid email, like name@email.com.</p>
             </div>
             <div class="field">
-              <label class="field__label" for="address">Address</label>
+              <label class="field__label" for="address">Project Address</label>
               <input class="field__input" id="address" name="address" type="text" autocomplete="street-address" placeholder="Project address" required aria-describedby="address-err">
               <p class="field__err" id="address-err">Enter the project address.</p>
             </div>
@@ -191,7 +209,7 @@
             <div class="step__nav">
               <button class="btn-back" type="button" data-back><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
               <button class="btn btn--md btn--grow" type="submit" data-submit>
-                <span class="btn__label">Get a Free Roofing Estimate</span>
+                <span class="btn__label">Get My Free Roofing Estimate</span>
                 <span class="btn__busy" aria-hidden="true"></span>
               </button>
             </div>
@@ -203,14 +221,18 @@
     <section class="why" id="why" aria-labelledby="why-title">
       <div class="wrap why__in">
         <div class="why__copy">
-          <h2 class="h2 why__title" id="why-title"><span class="line">Roofing Systems Built to Perform</span> <span class="line">and Built to Last</span></h2>
-          <p class="why__text">Gomes’s Construction provides residential and commercial roofing solutions. Our skilled team brings years of proven experience to every job, executing each project with precision, respect, and attention to detail, always on time and always clean.</p>
+          <h2 class="h2 why__title" id="why-title"><span class="line">Quality Roofing That Protects</span> <span class="line">What Matters Most.</span></h2>
+          <p class="why__text">From minor roof repairs to complete replacements, Gomes’s Roofing delivers reliable solutions built to last. Our experienced team ensures quality workmanship, clear communication, and a clean, professional experience from start to finish.</p>
           <ul class="why__list">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Licensed &amp; insured across Massachusetts</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Experience in both home and commercial sectors</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Clean job sites &amp; minimal business disruption</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Transparent pricing &amp; professional execution</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Licensed &amp; Insured in Massachusetts</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Residential &amp; Commercial Roofing Experts</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Clean Job Sites &amp; Reliable Service</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Honest Estimates &amp; Transparent Pricing</li>
           </ul>
+          <a class="btn btn--md why__cta" href="#estimate" data-to-form>
+            Get My Free Roofing Estimate
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
         </div>
         <figure class="why__media">
           <img src="../../assets/img/lp/why-truck-van.webp" alt="Gomes's Construction pickup and crew van parked outside a Massachusetts home during a roofing job" width="1024" height="768" loading="lazy" decoding="async">
@@ -222,7 +244,7 @@
       <div class="wrap">
         <div class="reviews__head">
           <div>
-            <h2 class="h2 h2--light" id="reviews-title"><span class="line">Our Reputation Matters:</span> <span class="line accent">Customer Reviews</span></h2>
+            <h2 class="h2 h2--light" id="reviews-title"><span class="line">Real Homeowners. Real Results.</span> <span class="line accent">Trusted Roofing.</span></h2>
           </div>
           <div class="score">
             <p class="score__word">Excellent</p>
@@ -303,13 +325,13 @@
 
     <section class="cta" aria-labelledby="cta-title">
       <div class="wrap cta__in">
-        <h2 class="cta__title" id="cta-title">Get Started with a Free Roofing Estimate</h2>
-        <p class="cta__text">Whether you need a new roof for your home or your business, Gomes’s Construction is your trusted partner in Massachusetts.</p>
+        <h2 class="cta__title" id="cta-title"><span class="line">Your Roof Deserves the Right Team.</span> <span class="line accent">Get a Free Estimate.</span></h2>
+        <p class="cta__text">Whether you need roof repairs or a full replacement, trust Gomes’s Roofing to protect your property with quality workmanship.</p>
         <a class="btn btn--lg" href="#estimate" data-to-form>
-          Get a Free Roofing Estimate
+          Get My Free Roofing Estimate
           <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
-        <a class="cta__tel tel" href="tel:+17743814481">(774) 381-4481</a>
+        <p class="cta__call">Or Call: <a class="tel" href="tel:+17743814481">(774) 381-4481</a></p>
       </div>
     </section>
   </main>
@@ -331,6 +353,6 @@
 
   <script src="../../assets/js/antispam.js?v=20261014" defer></script>
   <script src="../../assets/js/leads.js?v=20261110-2" defer></script>
-  <script src="lp.js?v=20261110-2" defer></script>
+  <script src="lp.js?v=20261117" defer></script>
 </body>
 </html>
