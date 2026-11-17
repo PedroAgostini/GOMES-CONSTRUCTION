@@ -439,7 +439,7 @@ p { text-wrap: pretty; }
   .hero__lede { margin-top: 14px; }
   .hero__checks { margin-top: 20px; padding-top: 18px; gap: 8px; font-size: 1rem; }
   .why__media figure:first-child { width: 50%; }
-  .why__media figcaption { top: 10px; left: 10px; padding: 5px 9px; font-size: .68rem; }
+  .why__media figcaption { top: 10px; left: 10px; padding: 5px 9px; font-size: .72rem; letter-spacing: .06em; }
   .cta { background-image: url("../../assets/img/lp/result-charcoal-roof-800.webp"); }
   .hero .btn, .cta .btn, .why__cta { width: 100%; }
   .choice { min-height: 56px; font-size: .98rem; padding-left: 14px; }
