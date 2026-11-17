@@ -144,7 +144,7 @@
   });
 })();
 
-/* Hero background slideshow of finished roofs: crossfades on its own every 5s and waits while the tab is hidden.
+/* Hero background slideshow of finished roofs: crossfades on its own every 4s and waits while the tab is hidden.
    Reduced motion keeps the crossfade and drops the zoom (CSS). */
 (() => {
   const root = document.querySelector("[data-shots]");
@@ -159,7 +159,7 @@
     const next = slides[(index + 1) % slides.length].querySelector("img");
     if (next.loading === "lazy") next.loading = "eager";
     clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(() => go(index + 1), 5000);
+    if (!document.hidden) timer = setTimeout(() => go(index + 1), 4000);
   }
 
   document.addEventListener("visibilitychange", () => go(index));

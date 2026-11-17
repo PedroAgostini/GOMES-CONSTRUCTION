@@ -157,7 +157,7 @@ p { text-wrap: pretty; }
 .shots { position: absolute; inset: 0; z-index: -2; margin: 0; }
 .shots__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease); }
 .shots__slide.is-on { opacity: 1; }
-.shots__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.07); transition: transform 7s cubic-bezier(.25, .6, .3, 1); }
+.shots__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.07); transition: transform 5.5s cubic-bezier(.25, .6, .3, 1); }
 .shots__slide.is-on img { transform: scale(1); }
 @media (prefers-reduced-motion: reduce) {
   .shots__slide { transition: none; }
