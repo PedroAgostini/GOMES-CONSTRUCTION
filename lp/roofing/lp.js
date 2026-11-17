@@ -144,24 +144,57 @@
   });
 })();
 
-/* Hero background slideshow of finished roofs: crossfades on its own every 4s and waits while the tab is hidden.
-   Reduced motion keeps the crossfade and drops the zoom (CSS). */
+/* Hero project photos: crossfade on their own every 4s, each one decoded before it is shown and downloaded only
+   when its turn comes. No controls; waits while the tab is hidden or the hero is off screen. Reduced motion keeps
+   the crossfade and drops the zoom (CSS). */
 (() => {
   const root = document.querySelector("[data-shots]");
   if (!root) return;
   const slides = [...root.querySelector("[data-shots-track]").children];
-  let index = 0, timer = 0;
+  if (slides.length < 2) return;
+  const loads = new Map();
+  let index = 0, timer = 0, visible = true;
 
-  function go(i) {
-    index = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle("is-on", n === index));
-    // warm the next photo so the fade never lands on a blank slide
-    const next = slides[(index + 1) % slides.length].querySelector("img");
-    if (next.loading === "lazy") next.loading = "eager";
-    clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(() => go(index + 1), 4000);
+  function load(i) {
+    if (!loads.has(i)) {
+      const img = slides[i].querySelector("img");
+      if (img.dataset.src) {
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+      }
+      loads.set(i, img.decode().then(() => true).catch(() => {
+        loads.delete(i);
+        return false;
+      }));
+    }
+    return loads.get(i);
   }
 
-  document.addEventListener("visibilitychange", () => go(index));
-  go(0);
+  function schedule(target = index + 1) {
+    clearTimeout(timer);
+    if (document.hidden || !visible) return;
+    load(target % slides.length);
+    timer = setTimeout(() => go(target), 4000);
+  }
+
+  async function go(target) {
+    clearTimeout(timer);
+    const i = target % slides.length;
+    // a photo that fails to load is skipped and the current one stays up
+    if (await load(i)) {
+      index = i;
+      slides.forEach((slide, n) => {
+        slide.classList.toggle("is-on", n === index);
+        slide.setAttribute("aria-hidden", String(n !== index));
+      });
+    }
+    schedule(i + 1);
+  }
+
+  document.addEventListener("visibilitychange", () => schedule());
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }, { threshold: .15 }).observe(root);
+  schedule();
 })();

@@ -113,7 +113,7 @@ p { text-wrap: pretty; }
 .header__tel .ico { color: var(--red); width: 1em; height: 1em; }
 .header__tel:hover { color: var(--red-ink); }
 
-/* ---------- hero: full-bleed slideshow of finished roofs behind the copy ---------- */
+/* ---------- hero: real roofing results and installation photos ---------- */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   background: var(--ink);
@@ -157,7 +157,7 @@ p { text-wrap: pretty; }
 .shots { position: absolute; inset: 0; z-index: -2; margin: 0; }
 .shots__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease); }
 .shots__slide.is-on { opacity: 1; }
-.shots__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.07); transition: transform 5.5s cubic-bezier(.25, .6, .3, 1); }
+.shots__slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, 50% 50%); transform: scale(1.04); transition: transform 6s cubic-bezier(.25, .6, .3, 1); }
 .shots__slide.is-on img { transform: scale(1); }
 @media (prefers-reduced-motion: reduce) {
   .shots__slide { transition: none; }
@@ -294,10 +294,25 @@ p { text-wrap: pretty; }
   width: 28px; height: 28px; padding: 6px; border-radius: 50%;
   background: var(--red); color: #fff;
 }
-.why__media img {
-  width: 100%; aspect-ratio: 552 / 440; object-fit: cover; border-radius: var(--r);
-  box-shadow: 0 24px 50px -28px rgba(23, 18, 15, .6);
+/* during / after pair: the finished roof leads, the install shot overlaps its lower-left corner */
+.why__media { position: relative; padding: 0 0 clamp(56px, 8vw, 96px) clamp(0px, 3vw, 28px); }
+.why__media figure { position: relative; }
+.why__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+.why__media figure:last-child img { box-shadow: 0 28px 56px -30px rgba(23, 18, 15, .55); }
+.why__media figure:first-child {
+  position: absolute; left: 0; bottom: 0; z-index: 2; width: 46%;
+  padding: 6px; background: var(--paper); border-radius: calc(var(--r) + 4px);
+  box-shadow: 0 18px 40px -18px rgba(23, 18, 15, .5);
 }
+.why__media figure:first-child img { border-radius: 3px; }
+.why__media figcaption {
+  position: absolute; top: 14px; left: 14px;
+  padding: 6px 11px; border-radius: 999px;
+  background: rgba(14, 11, 9, .78); color: #fff;
+  font-family: var(--f-display); font-weight: 700; font-size: .74rem; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase;
+}
+.why__media figure:first-child figcaption { top: 14px; left: 14px; }
+.why__media figure:last-child figcaption { background: var(--red); }
 
 /* ---------- reviews ---------- */
 .reviews { background: var(--ink); color: var(--on-dark); padding-block: var(--sec); }
@@ -340,7 +355,7 @@ p { text-wrap: pretty; }
 /* ---------- final cta ---------- */
 .cta {
   position: relative; isolation: isolate; text-align: center; color: var(--on-dark);
-  background: var(--ink-deep) url("../../assets/img/lp/cta-drone.webp") center / cover no-repeat;
+  background: var(--ink-deep) url("../../assets/img/lp/result-charcoal-roof-1600.webp") center 40% / cover no-repeat;
 }
 .cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 11, 9, .9), rgba(14, 11, 9, .8) 50%, rgba(14, 11, 9, .92)); }
 .cta__in { display: flex; flex-direction: column; align-items: center; padding-block: clamp(80px, 10vw, 128px); }
@@ -408,7 +423,7 @@ p { text-wrap: pretty; }
   }
   .hero__in { min-height: 0; padding-top: 44px; }
   .why__in { grid-template-columns: 1fr; }
-  .why__media { order: -1; }
+  .why__media { order: -1; max-width: 600px; }
   .reviews__head { flex-direction: column; align-items: flex-start; }
   .reviews__grid { columns: 1; }
 }
@@ -423,6 +438,9 @@ p { text-wrap: pretty; }
   .hero__title { font-size: clamp(2.05rem, 1.2rem + 4.2vw, 2.6rem); }
   .hero__lede { margin-top: 14px; }
   .hero__checks { margin-top: 20px; padding-top: 18px; gap: 8px; font-size: 1rem; }
+  .why__media figure:first-child { width: 50%; }
+  .why__media figcaption { top: 10px; left: 10px; padding: 5px 9px; font-size: .68rem; }
+  .cta { background-image: url("../../assets/img/lp/result-charcoal-roof-800.webp"); }
   .hero .btn, .cta .btn, .why__cta { width: 100%; }
   .choice { min-height: 56px; font-size: .98rem; padding-left: 14px; }
   .btn--lg { padding: 0 1em; font-size: .9rem; letter-spacing: .04em; }
