@@ -144,59 +144,24 @@
   });
 })();
 
-/* Hero background slideshow of finished roofs: crossfades every 5s; arrows, dots and a pause button.
-   Autoplay stops for reduced motion, the pause button, focus on the controls or a hidden tab. */
+/* Hero background slideshow of finished roofs: crossfades on its own every 5s and waits while the tab is hidden.
+   Reduced motion keeps the crossfade and drops the zoom (CSS). */
 (() => {
   const root = document.querySelector("[data-shots]");
   if (!root) return;
   const slides = [...root.querySelector("[data-shots-track]").children];
-  const bar = root.querySelector(".shots__bar");
-  const dotsBox = root.querySelector("[data-shots-dots]");
-  const pauseBtn = root.querySelector("[data-shots-pause]");
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let index = 0, timer = 0, paused = false;
-
-  const dots = slides.map((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "shots__dot";
-    b.setAttribute("aria-label", `Photo ${i + 1} of ${slides.length}`);
-    b.addEventListener("click", () => go(i));
-    dotsBox.append(b);
-    return b;
-  });
+  let index = 0, timer = 0;
 
   function go(i) {
     index = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => {
-      s.classList.toggle("is-on", n === index);
-      s.setAttribute("aria-hidden", String(n !== index));
-    });
-    dots.forEach((d, n) => d.setAttribute("aria-current", String(n === index)));
+    slides.forEach((s, n) => s.classList.toggle("is-on", n === index));
     // warm the next photo so the fade never lands on a blank slide
     const next = slides[(index + 1) % slides.length].querySelector("img");
     if (next.loading === "lazy") next.loading = "eager";
-    restart();
-  }
-
-  const running = () => !paused && !still.matches && !document.hidden && !bar.contains(document.activeElement);
-  function restart() {
     clearTimeout(timer);
-    if (running()) timer = setTimeout(() => go(index + 1), 5000);
+    if (!document.hidden) timer = setTimeout(() => go(index + 1), 5000);
   }
 
-  root.querySelector("[data-shots-prev]").addEventListener("click", () => go(index - 1));
-  root.querySelector("[data-shots-next]").addEventListener("click", () => go(index + 1));
-  pauseBtn.addEventListener("click", () => {
-    paused = !paused;
-    pauseBtn.setAttribute("aria-pressed", String(paused));
-    pauseBtn.setAttribute("aria-label", paused ? "Play the photos" : "Pause the photos");
-    restart();
-  });
-  bar.addEventListener("focusin", restart);
-  bar.addEventListener("focusout", () => setTimeout(restart));
-  document.addEventListener("visibilitychange", restart);
-  still.addEventListener("change", restart);
-
+  document.addEventListener("visibilitychange", () => go(index));
   go(0);
 })();

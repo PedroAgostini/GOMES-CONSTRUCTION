@@ -164,36 +164,8 @@ p { text-wrap: pretty; }
   .shots__slide img { transform: none; transition: none; }
 }
 
-/* controls: bottom right, above the band the form card covers */
-.shots__bar {
-  position: absolute; right: 0; bottom: calc(var(--overlap) + 22px);
-  display: flex; align-items: center; gap: 6px;
-}
-.shots__dots { display: flex; align-items: center; gap: 0; }
-.shots__dot {
-  display: grid; place-items: center; width: 22px; height: 44px; padding: 0;
-  background: none; border: 0; cursor: pointer;
-}
-.shots__dot::before {
-  content: ""; width: 8px; height: 8px; border-radius: 4px;
-  background: rgba(255, 255, 255, .5);
-  transition: width .35s var(--ease), background-color .35s var(--ease);
-}
-.shots__dot:hover::before { background: rgba(255, 255, 255, .85); }
-.shots__dot[aria-current="true"]::before { width: 22px; background: #fff; }
-.shots__dot[aria-current="true"] { width: 34px; }
-.shots__btn {
-  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
-  background: rgba(14, 11, 9, .5); color: #fff; border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%;
-  cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease);
-}
-.shots__btn:hover { background: rgba(14, 11, 9, .85); border-color: rgba(255, 255, 255, .6); }
-.shots__btn .ico { width: 18px; height: 18px; }
-.shots__pause-ico { width: 12px; height: 12px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; }
-.shots__pause[aria-pressed="true"] .shots__pause-ico {
-  width: 0; height: 0; border-style: solid; border-color: transparent; border-width: 7px 0 7px 12px; border-left-color: currentColor; margin-left: 3px;
-}
-@media (prefers-reduced-motion: reduce) { .shots__pause { display: none; } }
+
+
 
 /* ---------- estimate card ---------- */
 .estimate { position: relative; z-index: 2; padding-inline: var(--gutter); margin-top: calc(-1 * var(--overlap)); }
@@ -430,12 +402,11 @@ p { text-wrap: pretty; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
-  /* one column: shade the whole photo, controls sit under the button */
+  /* one column: shade the whole photo */
   .hero::before {
     background: linear-gradient(180deg, rgba(14, 11, 9, .5) 0%, rgba(14, 11, 9, .64) 40%, rgba(14, 11, 9, .9) 78%, rgba(14, 11, 9, .96) 100%);
   }
   .hero__in { min-height: 0; padding-top: 44px; }
-  .shots__bar { position: static; margin-top: 22px; }
   .why__in { grid-template-columns: 1fr; }
   .why__media { order: -1; }
   .reviews__head { flex-direction: column; align-items: flex-start; }
