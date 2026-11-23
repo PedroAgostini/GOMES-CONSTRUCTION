@@ -1,0 +1,34 @@
+/* Thanksgiving hero (seasonal). Remove this file, its <link> and the .hero--holiday markup to restore the drone film hero. */
+.hero--holiday {
+  --art: 75vw; /* height of the artwork at the bottom of the phone banner */
+  min-height: 0; display: block; align-items: initial;
+  background: #312B25;
+  padding: calc(var(--header-h) + 28px) var(--gutter) calc(var(--art) + 16px);
+  text-align: center;
+}
+.holiday-bg img { position: absolute; left: 0; bottom: 0; z-index: -1; display: block; width: 100%; height: auto; max-width: none; }
+.holiday-copy { display: grid; justify-items: center; gap: 18px; max-width: 520px; margin-inline: auto; }
+.hero--holiday .hero__title { max-width: 16ch; font-weight: 800; font-size: clamp(2rem, 1rem + 4.6vw, 3rem); line-height: 1.02; letter-spacing: -.02em; text-shadow: none; }
+.hero--holiday .hero__sub { margin: 0; max-width: 38ch; font-size: 1rem; text-wrap: balance; }
+.hero--holiday .btn { margin-top: 4px; }
+
+/* the hero estimate form, moved right below the banner */
+/* brand gradient band (logo bordo to red) so the dark form card stands out */
+.estimate-band { background: linear-gradient(120deg, var(--brick) 0%, #A31F16 55%, var(--red) 100%); padding: 32px var(--gutter); }
+.estimate-band .form--hero { background: rgba(23, 18, 15, .92); border-color: rgba(255, 255, 255, .22); box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .75); }
+.estimate-band .form--hero { margin-inline: auto; }
+
+@media (min-width: 1024px) {
+  .hero--holiday { display: grid; align-items: center; aspect-ratio: 1920 / 910; padding: 5.7vw 6vw 0; text-align: left; }
+  .holiday-bg img { inset: 0; height: 100%; object-fit: cover; }
+  .holiday-copy { justify-items: start; gap: clamp(14px, 1.3vw, 24px); margin: 0; max-width: 34vw; }
+  .hero--holiday .hero__title { font-size: 3.7vw; max-width: 13ch; }
+  .hero--holiday .hero__sub { font-size: clamp(.95rem, 1.1vw, 1.45rem); max-width: 25vw; text-wrap: pretty; }
+  .hero--holiday .btn { white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .holiday-copy { max-width: 40vw; }
+  .hero--holiday .hero__sub { max-width: 32vw; }
+  .hero--holiday .btn { min-height: 48px; padding: 0 1.1em; font-size: .86rem; }
+  .estimate-band { padding-block: 48px; }
+}
