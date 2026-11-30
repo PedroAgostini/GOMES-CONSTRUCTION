@@ -43,10 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Jost:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/holiday/thanksgiving-mobile.webp" media="(max-width: 1023px)">
-  <link rel="preload" as="image" href="assets/img/holiday/thanksgiving-desktop.webp" media="(min-width: 1024px)">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261029">
-  <link rel="stylesheet" href="assets/css/holiday.css?v=20261123c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -142,20 +139,15 @@
 
   <main id="main">
     <!-- HERO -->
-    <!-- Thanksgiving banner (seasonal). The drone film hero returns when this block is removed. -->
-    <section class="hero hero--holiday" id="top">
-      <picture class="holiday-bg">
-        <source media="(min-width: 1024px)" srcset="assets/img/holiday/thanksgiving-desktop.webp" width="1920" height="910">
-        <img src="assets/img/holiday/thanksgiving-mobile.webp" alt="" width="1080" height="1950" fetchpriority="high">
-      </picture>
-      <div class="holiday-copy">
-        <h1 class="hero__title">A Warm, Dry Roof Over Every Gathering</h1>
-        <p class="hero__sub">Twelve years of honest work in Brockton leave us grateful; let's get your roof ready before the worst of winter.</p>
-        <a class="btn btn--lg" href="#hero-estimate">Request My Winter Estimate<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto" poster="assets/video/hero-b-poster.jpg">
+          <source src="assets/video/hero-b.mp4?v=20261020" type="video/mp4">
+        </video>
       </div>
-    </section>
-
-    <section class="estimate-band" id="hero-estimate" aria-label="Request your free estimate">
+      <div class="wrap hero__grid">
+        <h1 class="hero__title"><span class="hero__line">Get A Roof That</span> <span class="hero__line">Actually Lasts Through</span> <span class="hero__line">The <em class="hero__em">Brutal Winters</em></span></h1>
+        <div class="hero__side">
           <form class="form form--hero" data-form data-antispam action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" value="a293b1c4-4d34-495f-a57b-6e7f514aae87">
             <input type="hidden" name="subject" value="New estimate request from gomessroofing.com">
@@ -221,6 +213,9 @@
               </button>
             </div>
             <p class="form__status" role="status" aria-live="polite" data-status></p>          </form>
+        </div>
+      </div>
+      <button class="hero__toggle" type="button" data-hero-toggle aria-label="Pause background video"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
     </section>
 
 
